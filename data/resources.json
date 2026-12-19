@@ -1,0 +1,98 @@
+[
+  {
+    "id": "delhi-osc-loknayak",
+    "name": "Sakhi One Stop Centre — Lok Nayak Hospital",
+    "category": "medical",
+    "city": "New Delhi",
+    "address": "Lok Nayak Hospital Campus, Jawaharlal Nehru Marg, New Delhi 110002",
+    "phone": "181",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://wcd.delhi.gov.in/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "delhi-police-spuwac",
+    "name": "SPUWAC — Special Police Unit for Women and Children",
+    "category": "police",
+    "city": "New Delhi",
+    "address": "Nanakpura, Moti Bagh, New Delhi 110021",
+    "phone": "1091",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://delhipolice.gov.in/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "delhi-dlsa-central",
+    "name": "Delhi State Legal Services Authority (DSLSA)",
+    "category": "legal",
+    "city": "New Delhi",
+    "address": "Patiala House Courts Complex, India Gate, New Delhi 110001",
+    "phone": "1516",
+    "hours": "Mon-Sat 10:00 AM - 5:00 PM",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://dslsa.org/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "delhi-dcw-helpline",
+    "name": "Delhi Commission for Women (DCW) Helpline",
+    "category": "counselling",
+    "city": "New Delhi",
+    "address": "C-Block, 2nd Floor, Vikas Bhawan, I.P. Estate, New Delhi 110002",
+    "phone": "181",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://dcw.delhi.gov.in/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "delhi-ncw-24x7",
+    "name": "National Commission for Women (NCW) 24x7 Helpline",
+    "category": "ngo",
+    "city": "New Delhi",
+    "address": "Plot 21, Jasola Institutional Area, New Delhi 110025",
+    "phone": "7827170170",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://www.ncw.gov.in/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "noida-osc-district",
+    "name": "Sakhi One Stop Centre — Gautam Buddh Nagar",
+    "category": "medical",
+    "city": "Noida",
+    "address": "District Combined Hospital Campus, Sector 30, Noida 201301",
+    "phone": "181",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://up.gov.in/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "gurugram-osc-civil",
+    "name": "Sakhi One Stop Centre — Gurugram",
+    "category": "counselling",
+    "city": "Gurugram",
+    "address": "Civil Hospital Premises, Sector 10A, Gurugram 122001",
+    "phone": "181",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://gurugram.gov.in/",
+    "verified_at": "2026-03-01"
+  },
+  {
+    "id": "india-childline-1098",
+    "name": "CHILDLINE India (Under-18 Emergency Support)",
+    "category": "ngo",
+    "city": "All India / Delhi-NCR",
+    "address": "24x7 National Emergency Response for Children & Minors",
+    "phone": "1098",
+    "hours": "24x7",
+    "languages": ["Hindi", "English"],
+    "source_url": "https://www.childlineindia.org/",
+    "verified_at": "2026-03-01"
+  }
+]

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAAH — The Path | Safety & Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Quick-Exit & Status Bar -->
+    <div class="safety-topbar">
+      <span class="mode-pill" id="connectionBadge">Offline / Local Data</span>
+      <button type="button" class="quick-exit-btn" id="quickExitBtn" title="Leave immediately (Esc)">
+        Quick Exit ✕
+      </button>
+    </div>
+
+    <!-- Magenta Header matching Figma/Screenshot -->
+    <header class="app-header">
+      <div class="header-bg-accent" aria-hidden="true"></div>
+      <div class="header-nav-row">
+        <button type="button" class="icon-btn" id="backBtn" aria-label="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="brand-title">
+          <span class="brand-name">RAAH</span>
+          <span class="brand-sub">“The Path” · Guided Support</span>
+        </div>
+        <button type="button" class="icon-btn" id="infoBtn" aria-label="Safety & Privacy Info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+      </div>
+
+      <div class="header-profile-block" id="headerHero">
+        <div class="avatar-ring">
+          <span class="avatar-initials" id="avatarInitials">R</span>
+        </div>
+        <h1 class="header-greeting" id="headerTitle">You Are Not Alone</h1>
+        <p class="header-subtitle" id="headerSubtitle">Private, offline-ready safety guidance · No login required</p>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main" id="mainContent">
+      <!-- SCREEN 1: HOME / SOS -->
+      <section class="screen active" data-screen="home">
+        <div class="sos-card">
+          <h2 class="sos-heading">Are You In Emergency?</h2>
+          <p class="sos-subtext">
+            Press on the SOS button below for immediate helpline numbers and safety steps.
+          </p>
+
+          <button type="button" class="sos-button" id="sosButton" aria-label="Emergency Help">
+            <span class="sos-button-inner">Help</span>
+          </button>
+
+          <div class="quick-actions-row">
+            <button type="button" class="primary-btn" id="startGuidedBtn">
+              Start Guided Path →
+            </button>
+            <button type="button" class="secondary-btn" data-nav="nearby">
+              Find Nearby Centres
+            </button>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Guidance only:</strong> RAAH is not legal or medical advice. Nothing is saved unless you opt in on <em>My Plan</em>. Press <kbd>Esc</kbd> anytime for Quick Exit.
+        </div>
+      </section>
+
+      <!-- SCREEN 2: INTAKE -->
+      <section class="screen" data-screen="intake">
+        <div class="card">
+          <div class="step-chip">Step 1 of 4 · Intake</div>
+          <h2>Tell us what you need right now</h2>
+          <p class="muted">Do not enter names, phone numbers, or addresses. Any contact details are automatically stripped before AI processing.</p>
+
+          <form id="intakeForm" class="stack-form">
+            <fieldset class="field-group">
+              <legend>Are you in immediate physical danger right now?</legend>
+              <div class="choice-row">
+                <label class="choice-pill"><input type="radio" name="dangerNow" value="yes" /> Yes, right now</label>
+                <label class="choice-pill"><input type="radio" name="dangerNow" value="no" checked /> No, I am safe for now</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Do you have urgent injuries or need medical care?</legend>
+              <div class="choice-row">
+                <label class="choice-pill"><input type="radio" name="medicalUrgent" value="yes" /> Yes</label>
+                <label class="choice-pill"><input type="radio" name="medicalUrgent" value="no" checked /> No</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Is the person needing help under 18 years old?</legend>
+              <div class="choice-row">
+                <label class="choice-pill"><input type="radio" name="under18" value="yes" /> Yes (Under 18)</label>
+                <label class="choice-pill"><input type="radio" name="under18" value="no" checked /> No (18 or older)</label>
+              </div>
+            </fieldset>
+
+            <label class="field-group">
+              <span>City / Area (for nearby centres)</span>
+              <select name="city" id="intakeCity">
+                <option value="New Delhi">New Delhi</option>
+                <option value="Noida">Noida</option>
+                <option value="Gurugram">Gurugram</option>
+                <option value="All India / Delhi-NCR">Other / All India</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span>Briefly describe the situation (optional, no names)</span>
+              <textarea name="situation" id="intakeSituation" rows="3" placeholder="e.g., Need safe shelter, medical checkup, and free legal advice..."></textarea>
+            </label>
+
+            <button type="submit" class="primary-btn full-width">Continue to Safety Check →</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RULE-BASED SAFETY CHECK (OFFLINE, NO AI) -->
+      <section class="screen" data-screen="safety">
+        <div class="card">
+          <div class="step-chip">Step 2 of 4 · Offline Safety Check</div>
+          <div id="safetyAlertBanner" class="alert-banner"></div>
+
+          <div class="helpline-grid">
+            <a href="tel:112" class="helpline-card urgent">
+              <span class="helpline-num">112</span>
+              <span class="helpline-label">National Emergency (Police / Ambulance)</span>
+              <span class="helpline-cta">Tap to Call 24×7</span>
+            </a>
+            <a href="tel:181" class="helpline-card">
+              <span class="helpline-num">181</span>
+              <span class="helpline-label">Women Helpline & Sakhi One Stop</span>
+              <span class="helpline-cta">Tap to Call 24×7</span>
+            </a>
+            <a href="tel:1098" class="helpline-card child" id="childlineCard">
+              <span class="helpline-num">1098</span>
+              <span class="helpline-label">CHILDLINE (Under-18 / POCSO Support)</span>
+              <span class="helpline-cta">Tap to Call 24×7</span>
+            </a>
+          </div>
+
+          <div class="quick-actions-row">
+            <button type="button" class="primary-btn" id="generateRoadmapBtn">
+              Build My Support Roadmap →
+            </button>
+            <button type="button" class="secondary-btn" data-nav="nearby">
+              See Nearby Centres
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: ROADMAP (GROUNDED IN VETTED DOCUMENTS) -->
+      <section class="screen" data-screen="roadmap">
+        <div class="card">
+          <div class="step-chip">Step 3 of 4 · Vetted Support Roadmap</div>
+          <h2>Your 5-Part Action Roadmap</h2>
+          <p class="muted" id="roadmapSourceNote">
+            Every step below is grounded in official government & legal documents with verified source links.
+          </p>
+          <div id="roadmapLoading" class="loading-box hidden">Generating grounded roadmap (PII removed)...</div>
+          <div id="roadmapContainer" class="roadmap-list"></div>
+
+          <div class="quick-actions-row">
+            <button type="button" class="primary-btn" id="saveRoadmapToPlanBtn">
+              Add Steps to My Plan →
+            </button>
+            <button type="button" class="secondary-btn" data-nav="nearby">
+              Find Nearby Help
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: NEARBY HELP -->
+      <section class="screen" data-screen="nearby">
+        <div class="card">
+          <div class="step-chip">Verified Centres · Delhi-NCR & National</div>
+          <h2>Nearby Support Centres</h2>
+
+          <div class="filter-bar">
+            <select id="filterCity" aria-label="Filter by city">
+              <option value="ALL">All Cities</option>
+              <option value="New Delhi">New Delhi</option>
+              <option value="Noida">Noida</option>
+              <option value="Gurugram">Gurugram</option>
+              <option value="All India / Delhi-NCR">All India</option>
+            </select>
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="ALL">All Categories</option>
+              <option value="medical">Medical / Sakhi OSC</option>
+              <option value="police">Police</option>
+              <option value="legal">Legal Aid</option>
+              <option value="counselling">Counselling</option>
+              <option value="ngo">NGO / Childline</option>
+            </select>
+          </div>
+
+          <div id="resourcesList" class="resource-list"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: MY PLAN (OPT-IN LOCAL STORAGE, EXPORT PDF, DELETE) -->
+      <section class="screen" data-screen="plan">
+        <div class="card">
+          <div class="step-chip">Step 4 of 4 · My Plan</div>
+          <h2>Your Personal Checklist</h2>
+
+          <label class="optin-toggle">
+            <input type="checkbox" id="optInStorage" />
+            <span>Save checklist on this device only (opt-in)</span>
+          </label>
+
+          <div id="planChecklist" class="checklist"></div>
+
+          <div class="quick-actions-row">
+            <button type="button" class="primary-btn" id="exportPdfBtn">
+              Export / Print PDF
+            </button>
+            <button type="button" class="danger-btn" id="deleteAllBtn">
+              Delete All Data
+            </button>
+          </div>
+
+          <div class="neutral-reminder">
+            <strong>Neutral reminder tip:</strong> If you set a phone reminder, use a neutral title like <em>"Dentist appointment"</em> or <em>"Library return"</em>.
+          </div>
+        </div>
+
+        <!-- Supabase Connection Status / Config Panel -->
+        <div class="card settings-card">
+          <h3>Supabase Backend Connection</h3>
+          <p class="muted">Connect your Supabase project URL & anon key to load live database resources and call the Gemini-powered <code>roadmap</code> Edge Function.</p>
+          <div class="stack-form">
+            <label class="field-group">
+              <span>Supabase Project URL</span>
+              <input type="url" id="cfgSupabaseUrl" placeholder="https://your-project.supabase.co" />
+            </label>
+            <label class="field-group">
+              <span>Supabase Anon (Publishable) Key</span>
+              <input type="password" id="cfgSupabaseKey" placeholder="eyJhbGciOi..." />
+            </label>
+            <button type="button" class="secondary-btn" id="saveSupabaseCfgBtn">
+              Save & Test Connection
+            </button>
+            <p class="muted" id="cfgStatusMsg"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Curved Magenta Navigation matching Screenshot -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-nav="home">
+        <span class="nav-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        </span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="intake">
+        <span class="nav-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span class="nav-label">Path</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="nearby">
+        <span class="nav-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span class="nav-label">Nearby</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="plan">
+        <span class="nav-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span class="nav-label">My Plan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Info Modal -->
+  <dialog id="infoDialog" class="info-dialog">
+    <h3>About RAAH (“The Path”)</h3>
+    <p>RAAH provides safety, medical, legal, and counselling guidance grounded in verified official documents.</p>
+    <ul>
+      <li><strong>No account needed:</strong> Your data never leaves your device unless you request an AI roadmap (with phone numbers &amp; emails stripped).</li>
+      <li><strong>Quick Exit:</strong> Press <kbd>Esc</kbd> or click <em>Quick Exit</em> to immediately leave this page.</li>
+      <li><strong>Disclaimer:</strong> Guidance only — not legal or medical advice.</li>
+    </ul>
+    <button type="button" class="primary-btn full-width" id="closeInfoBtn">Close</button>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

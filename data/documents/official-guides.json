@@ -1,0 +1,32 @@
+[
+  {
+    "id": "doc-112-erss",
+    "title": "Emergency Response Support System (ERSS 112)",
+    "url": "https://112.gov.in/",
+    "content": "Dial 112 for immediate police, fire, or medical emergency response across India. Available 24x7."
+  },
+  {
+    "id": "doc-181-women",
+    "title": "Women Helpline Scheme (181) & Sakhi One Stop Centres",
+    "url": "https://wcd.nic.in/",
+    "content": "181 provides 24x7 toll-free tele-counselling, rescue coordination, and linkage to Sakhi One Stop Centres offering medical aid, police assistance, legal aid, and temporary shelter."
+  },
+  {
+    "id": "doc-dslsa-legal",
+    "title": "Free Legal Aid under Legal Services Authorities Act (1516)",
+    "url": "https://nalsa.gov.in/",
+    "content": "Women and children are entitled to free legal representation, FIR assistance, and Protection Officer support under the Protection of Women from Domestic Violence Act (PWDVA)."
+  },
+  {
+    "id": "doc-ncw-complaint",
+    "title": "National Commission for Women Online & Helpline Support",
+    "url": "https://www.ncw.gov.in/",
+    "content": "Survivors can file complaints online or call 7827170170 for 24x7 support, police coordination, and counselling."
+  },
+  {
+    "id": "doc-childline-pocso",
+    "title": "CHILDLINE 1098 & POCSO Mandatory Protections",
+    "url": "https://www.childlineindia.org/",
+    "content": "For anyone under 18, dial 1098 immediately. Under POCSO, specialized child-friendly medical, legal, and shelter protocols apply."
+  }
+]
