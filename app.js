@@ -67,14 +67,13 @@
 
     if (sb.configured) {
       try {
+        const headers = { apikey: sb.key };
+        if (sb.key.startsWith('eyJ')) {
+          headers.Authorization = `Bearer ${sb.key}`;
+        }
         const res = await fetch(
           `${sb.url}/rest/v1/resources?select=*,sources(url,fetched_at)&order=city.asc`,
-          {
-            headers: {
-              apikey: sb.key,
-              Authorization: `Bearer ${sb.key}`
-            }
-          }
+          { headers }
         );
         if (res.ok) {
           const rows = await res.json();
@@ -177,12 +176,16 @@
 
     if (sb.configured) {
       try {
+        const fnHeaders = {
+          'Content-Type': 'application/json',
+          apikey: sb.key
+        };
+        if (sb.key.startsWith('eyJ')) {
+          fnHeaders.Authorization = `Bearer ${sb.key}`;
+        }
         const res = await fetch(`${sb.url}/functions/v1/roadmap`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${sb.key}`
-          },
+          headers: fnHeaders,
           body: JSON.stringify({
             city: state.intake.city,
             under18: state.intake.under18 === 'yes',
